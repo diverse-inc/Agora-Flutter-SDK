@@ -19,6 +19,16 @@ let package = Package(
             name: "agora_rtc_engine",
             dependencies: [
                 .product(name: "RtcBasic", package: "AgoraRtcEngine_iOS"),
+                // NOTE: 以下は CocoaPods 経路の full-sdk / agora-special-full と同等の音声/エンコード拡張を
+                // SPM 経路でも利用するための追加。RtcBasic のみだと setAudioScenario 経由の
+                // AI ノイズ抑制・エコーキャンセル・音声美化や、HW エンコーダ枯渇時の SW フォールバックが
+                // リンクされないため、Android の agora-special-full と機能を揃える目的で追加している。
+                .product(name: "AINS", package: "AgoraRtcEngine_iOS"),
+                .product(name: "AINSLL", package: "AgoraRtcEngine_iOS"),
+                .product(name: "AIAEC", package: "AgoraRtcEngine_iOS"),
+                .product(name: "AIAECLL", package: "AgoraRtcEngine_iOS"),
+                .product(name: "AudioBeauty", package: "AgoraRtcEngine_iOS"),
+                .product(name: "VideoCodecEnc", package: "AgoraRtcEngine_iOS"),
                 "AgoraRtcWrapper"
             ],
             cSettings: [
